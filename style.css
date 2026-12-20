@@ -350,3 +350,10 @@ html[dir="ltr"] .hero h1{max-width:16ch}
 .login-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bar .call{white-space:nowrap}
 @media(max-width:520px){.login-btn{padding:0;width:36px;justify-content:center;margin-inline-start:6px}.login-btn span{display:none}.bar .call{padding-inline:10px;font-size:14px}}
+html, body { max-width: 100%; overflow-x: hidden; }
+
+@media (max-width: 768px) {
+  .layout { display: block; }          /* بدل grid/flex بعمودين */
+  .sidebar { display: none; }          /* أو width: 100% */
+  main, .container { width: 100%; max-width: 100%; margin: 0; padding: 12px; }
+}
