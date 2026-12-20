@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>تسجيل الدخول - Fixora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body data-no-fab>
+<div class="wrap auth">
+  <div class="logo"><i></i>Fixora</div>
+  <h1>أهلاً بيك في Fixora</h1>
+  <p class="lead">التسجيل اختياري. بنحفظ بياناتك على جهازك عشان تملا الحجز أسرع المرة الجاية.</p>
+
+  <div class="card" id="back" hidden>
+    <p style="margin:0 0 12px">انت مسجل باسم <b id="backName"></b>.</p>
+    <div class="acts">
+      <a class="btn" id="goOn" href="./">كمّل للموقع</a>
+      <button type="button" class="btn alt" id="switch">تسجيل بحساب تاني</button>
+    </div>
+  </div>
+
+  <form id="f" novalidate>
+    <label for="name">الاسم
+      <input id="name" type="text" autocomplete="name" placeholder="اسمك بالكامل">
+    </label>
+    <label for="phone">رقم الموبايل
+      <input id="phone" class="ltr" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+    </label>
+    <label for="email">الإيميل
+      <input id="email" class="ltr" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
+    </label>
+    <div class="msg" id="msg" role="alert" aria-live="polite"></div>
+    <button class="cta" type="submit">تسجيل الدخول</button>
+    <a class="btn alt" id="skip" href="./" style="margin-top:10px;display:block">تخطي وكمّل بدون تسجيل</a>
+    <small class="fine" id="note">بياناتك بنستخدمها بس عشان نوصلك بالفني ونملا طلب الحجز تلقائي.</small>
+  </form>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="i18n.js"></script>
+
+<script type="module">
+import { db } from "./firebase.js";
+import {
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+
+const raw = new URLSearchParams(location.search).get("next") || "";
+const F = window.FIXORA;
+const dest = /^(index|trade|support)\.html(\?[\w=&%.\-]*)?$/.test(raw) ? raw : F.home;
+
+$("goOn").href = dest;
+$("skip").href = F.home;
+
+const u = F.user();
+
+if (u) {
+  $("back").hidden = false;
+  $("backName").textContent = u.name || "";
+  $("switch").onclick = () => {
+    localStorage.removeItem("fixora_user");
+    location.reload();
+  };
+}
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const m = $("msg");
+  m.className = "msg err";
+
+  const name = $("name").value.trim();
+  const phone = F.digits($("phone").value).replace(/[\s\-]/g, "");
+  const email = $("email").value.trim();
+
+  if (name.length < 2) {
+    m.textContent = "اكتب اسمك.";
+    return;
+  }
+
+  if (!/^(\+?20)?0?1[0125]\d{8}$/.test(phone)) {
+    m.textContent = "اكتب رقم موبايل مصري صحيح.";
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    m.textContent = "اكتب إيميل صحيح.";
+    return;
+  }
+
+  const user = {
+    name,
+    phone,
+    email,
+    at: new Date().toISOString()
+  };
+
+  const btn = $("f").querySelector('button[type="submit"]');
+  btn.disabled = true;
+  m.className = "msg";
+  m.textContent = "جاري حفظ بياناتك...";
+
+  try {
+    await addDoc(collection(db, "customers"), {
+      ...user,
+      createdAt: serverTimestamp()
+    });
+
+    F.setUser(user);
+
+    m.className = "msg ok";
+    m.textContent = "تم تسجيل بياناتك بنجاح.";
+
+    setTimeout(() => location.href = dest, 700);
+
+  } catch (error) {
+    console.error(error);
+    m.className = "msg err";
+    m.textContent = "حصلت مشكلة في حفظ البيانات. حاول تاني.";
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

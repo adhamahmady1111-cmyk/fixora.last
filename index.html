@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fixora | احجز فني كهربائي، سباك، نقاش ونجار لحد البيت</title>
+<meta name="description" content="Fixora بتوصلك بفني شاطر لحد البيت: كهربائي، سباك، نقاش، مبلط، مبيض محارة، جبسبورد ونجار. اختار الخدمة، اكتب مشكلتك، وابعت الطلب على واتساب في دقيقة.">
+<meta name="theme-color" content="#12203F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="Fixora">
+<meta property="og:title" content="Fixora | فني شاطر يوصلك لحد البيت">
+<meta property="og:description" content="كهربائي، سباك، نقاش، نجار وأكتر. اختار الخدمة واحجز على واتساب في دقيقة.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312203F'/%3E%3Crect x='20' y='20' width='24' height='24' rx='3' transform='rotate(45 32 32)' fill='%23FF7A1A'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+
+<body data-no-fab>
+<a class="skip" href="#book">روح لفورم الحجز</a>
+<div class="wrap">
+
+  <div class="bar">
+    <a class="logo" id="logo" href="./">
+      <i></i>Fixora<span class="dotcom">.com</span>
+    </a>
+    <a class="call" href="#book">احجز دلوقتي</a>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="الأقسام"></nav>
+
+  <header class="hero">
+    <h1 data-en-html="A <em>skilled</em> technician at your door">فني <em>شاطر</em> يوصلك لحد البيت</h1>
+    <p>كهربائي، سباك، نقاش، نجار وأكتر. اختار الخدمة، اكتب مشكلتك، وطلبك يوصل على واتساب في دقيقة.</p>
+    <div class="hero-acts">
+      <a class="cta hero-cta" href="#services">اختار الخدمة</a>
+      <a class="hero-link" id="heroWa" target="_blank" rel="noopener" href="#">أو كلمنا على واتساب</a>
+    </div>
+    <ul class="chips">
+      <li>رقم حجز لكل طلب</li>
+      <li>تواصل مباشر مع الفني</li>
+      <li>بدون تسجيل ولا حساب</li>
+    </ul>
+  </header>
+
+  <h2 class="sec-title" id="services">اختار الخدمة</h2>
+  <ul class="tiles" id="tiles"></ul>
+
+  <h2 class="sec-title">إزاي بتتم الخدمة؟</h2>
+  <ol class="steps">
+    <li><b>1</b><div><strong>اختار الخدمة</strong><span>اضغط على الفني اللي محتاجه.</span></div></li>
+    <li><b>2</b><div><strong>اكتب مشكلتك وعنوانك</strong><span>وحدد موقعك بضغطة لو عاوز.</span></div></li>
+    <li><b>3</b><div><strong>ابعت على واتساب</strong><span>طلبك بيتسجل برقم حجز ويوصلنا فورًا.</span></div></li>
+  </ol>
+
+  <h2 class="sec-title">أعلى الفنيين تقييمًا</h2>
+  <p class="sec-sub">الأعلى تقييمًا من كل الأقسام. اختار القسم من فوق عشان تشوف باقي الفنيين.</p>
+  <div class="pros" id="pros"></div>
+
+  <aside class="join-band">
+    <div>
+      <h2>أنت فني أو صنايعي؟</h2>
+      <p>سجّل في Fixora واستقبل طلبات شغل من عملاء في منطقتك. التسجيل مجاني.</p>
+    </div>
+    <a class="cta inline" href="join.html">سجّل كفني</a>
+  </aside>
+
+  <h2 class="sec-title" id="book">احجز خدمتك</h2>
+  <p class="sec-sub">املأ البيانات واضغط إرسال الطلب. مش محتاج حساب.</p>
+
+  <form id="f" novalidate>
+
+    <div class="chosen" id="chosen">اختار الخدمة من فوق</div>
+
+    <div class="row">
+      <label for="tech">الفني
+        <select id="tech">
+          <option value="">أي فني متاح</option>
+        </select>
+      </label>
+
+      <label for="whenSel">الموعد المناسب
+        <select id="whenSel">
+          <option value="في أسرع وقت">في أسرع وقت</option>
+          <option value="النهارده">النهارده</option>
+          <option value="بكرة">بكرة</option>
+          <option value="__custom">وقت تاني (أكتبه)</option>
+        </select>
+      </label>
+    </div>
+
+    <label for="when" id="whenBox" hidden>اكتب الموعد
+      <input id="when" type="text" placeholder="مثلاً: الجمعة بعد العصر">
+    </label>
+
+    <div class="row">
+      <label for="name">الاسم
+        <input id="name" type="text" autocomplete="name" placeholder="اسمك بالكامل">
+        <small class="err-txt" id="e-name"></small>
+      </label>
+
+      <label for="phone">رقم الموبايل
+        <input id="phone" class="ltr" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+        <small class="err-txt" id="e-phone"></small>
+      </label>
+    </div>
+
+    <h3 class="form-h">عنوانك بالتفصيل</h3>
+
+    <div class="row">
+      <label for="governorate">المحافظة
+        <input id="governorate" type="text" list="govs" autocomplete="off" placeholder="اختار أو اكتب المحافظة">
+        <datalist id="govs"></datalist>
+        <small class="err-txt" id="e-governorate"></small>
+      </label>
+
+      <label for="area">المنطقة
+        <input id="area" type="text" placeholder="اسم المنطقة">
+        <small class="err-txt" id="e-area"></small>
+      </label>
+    </div>
+
+    <div class="row">
+      <label for="street">الشارع
+        <input id="street" type="text" placeholder="اسم الشارع">
+        <small class="err-txt" id="e-street"></small>
+      </label>
+
+      <label for="building">رقم العمارة
+        <input id="building" type="text" placeholder="رقم العمارة">
+        <small class="err-txt" id="e-building"></small>
+      </label>
+    </div>
+
+    <label for="floor">الدور
+      <input id="floor" type="text" placeholder="الدور والشقة">
+      <small class="err-txt" id="e-floor"></small>
+    </label>
+
+    <div class="acts loc-row">
+      <button type="button" class="btn alt" id="loc">📍 حدد موقعي على الخريطة</button>
+      <span id="locst" class="locst" role="status"></span>
+    </div>
+
+    <label for="issue">اشرح المشكلة بالتفصيل
+      <textarea id="issue" rows="5" placeholder="اشرح العطل بالتفصيل (أي معلومات تساعد الفني يفهم المشكلة قبل ما يوصلك)"></textarea>
+      <small class="err-txt" id="e-issue"></small>
+    </label>
+
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+    <a class="cta" id="send" href="#book" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.400-.4.500c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/>
+      </svg>
+      ابعت الطلب لـ Fixora على واتساب
+    </a>
+
+    <a class="cta alt" id="sendTech" href="#book" target="_blank" rel="noopener" hidden>
+      ابعت نفس الطلب للفني مباشرة
+    </a>
+
+    <small class="fine" id="techHint">اختار فني من القايمة عشان يظهر زرار الإرسال ليه مباشرة.</small>
+
+    <div class="preview" id="preview">
+      <b id="pTitle">نص الطلب</b>
+      <pre id="ptext" data-i18n-skip></pre>
+      <div class="acts">
+        <button type="button" class="copy" id="copy">نسخ النص</button>
+        <button type="button" class="copy" id="again" hidden>طلب جديد</button>
+        <a class="copy" id="chatLink" href="chat.html" hidden style="text-decoration:none">💬 افتح الشات مع الفني</a>
+      </div>
+      <small class="fine">
+        لو واتساب ما فتحش، انسخ النص وابعته على رقم الحجز
+        <span class="ltr" dir="ltr" style="user-select:all" id="bookNum"></span>
+      </small>
+    </div>
+
+  </form>
+
+  <h2 class="sec-title">أسئلة متكررة</h2>
+  <div id="faq"></div>
+
+  <div class="foot">
+    <span>Fixora · خدمات صيانة وتشطيب · <span class="ltr" dir="ltr">Fixora.com</span></span>
+    <span id="who"></span>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="i18n.js"></script>
+<script type="module" src="booking.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>لوحة المشرف - Fixora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body data-no-fab>
+  <div id="adminLogin" class="wrap lock">
+  <div class="card">
+    <h2>دخول المشرف - Fixora</h2>
+    <p class="fine">سجّل دخولك بحساب الأدمن.</p>
+    <form id="adminForm" style="border:0;padding:0;box-shadow:none">
+      <input id="adminEmail" type="email" class="ltr" autocomplete="username" placeholder="البريد الإلكتروني" required>
+      <input id="adminPassword" type="password" class="ltr" autocomplete="current-password" placeholder="كلمة المرور" required>
+      <button type="submit" class="cta" style="font-size:17px">تسجيل الدخول</button>
+    </form>
+    <p id="adminMsg" class="msg" role="status"></p>
+  </div>
+</div>
+<div class="wrap" id="adminApp" style="display: none;">
+  <div class="bar">
+    <a class="logo" href="./"><i></i>Fixora<span style="font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0"> مشرف</span></a>
+    <a class="call" href="./">الموقع</a>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="أقسام لوحة المشرف">
+    <button type="button" role="tab" class="tab on" data-tab="bookings" aria-selected="true">الحجوزات</button>
+    <button type="button" role="tab" class="tab" data-tab="apps" aria-selected="false">طلبات الانضمام <span class="cnt" id="appsCnt"></span></button>
+    <button type="button" role="tab" class="tab" data-tab="techs" aria-selected="false">الفنيين</button>
+    <button type="button" role="tab" class="tab" data-tab="chats" aria-selected="false">المحادثات</button>
+    <button type="button" role="tab" class="tab" data-tab="content" aria-selected="false">الأقسام والإعدادات</button>
+  </div>
+
+  <div class="tabpanel" id="tab-bookings"></div>
+  <div class="tabpanel" id="tab-apps" hidden></div>
+  <div class="tabpanel" id="tab-techs" hidden></div>
+  <div class="tabpanel" id="tab-chats" hidden></div>
+  <div class="tabpanel" id="tab-content" hidden>
+  <div class="card" style="margin-top:8px">
+    <b>إزاي تنشر تعديلاتك؟</b>
+    <ol style="margin:8px 0 0;padding-inline-start:20px;color:var(--muted)">
+      <li>عدّل الأسماء والأرقام والأقسام من هنا.</li>
+      <li>دوس <b>تنزيل data.js</b> في آخر الصفحة.</li>
+      <li>ارفع الملف على GitHub بنفس الاسم واعمل Commit.</li>
+    </ol>
+    <p class="fine" style="margin:10px 0 0">الصفحة دي أداة تجهيز بس. التعديل ما بيظهر للعملاء غير لما ترفع الملف على GitHub بحسابك إنت.</p>
+  </div>
+
+  <div id="draftNote" class="msg ok" hidden></div>
+  <div id="app"></div>
+
+  <h2 class="sec-title">الملف الجاهز</h2>
+  <div class="card">
+    <textarea id="out" readonly dir="ltr" style="min-height:160px;font-family:monospace;font-size:12px"></textarea>
+    <div class="acts">
+      <button type="button" class="btn" id="dl">تنزيل data.js</button>
+      <button type="button" class="btn alt" id="cp">نسخ الكود</button>
+      <button type="button" class="btn alt danger" id="reset">رجوع للنسخة المنشورة</button>
+    </div>
+    <div class="msg" id="omsg"></div>
+  </div>
+
+  </div>
+
+  <div class="foot"><span>لوحة مشرف Fixora</span><span></span></div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var F = FIXORA, KEY = 'fixora_admin_draft';
+  var $ = function(id){return document.getElementById(id);};
+  var st = null, draft = false;
+  try{ var d = localStorage.getItem(KEY); if(d){ st = JSON.parse(d); draft = true; } }catch(e){}
+  if(!st) st = JSON.parse(JSON.stringify(window.FIXORA_DATA));
+  st.faq = st.faq || [];
+  st.S.forEach(function(s){ s.pros = s.pros || []; });
+  if(draft){ $('draftNote').hidden = false; $('draftNote').textContent = 'رجّعنا آخر تعديلات ما نزلتهاش. لو عاوز تبدأ من النسخة المنشورة دوس "رجوع للنسخة المنشورة".'; }
+
+  var ICONS = {bolt:'كهرباء',drop:'مياه',roller:'دهانات',tile:'سيراميك',trowel:'محارة',board:'جبس',hammer:'نجارة',tools:'عام'};
+
+  function el(t, p, k){
+    var e = document.createElement(t); p = p || {};
+    for(var a in p){
+      if(a === 'text') e.textContent = p[a];
+      else if(a.slice(0,2) === 'on') e[a] = p[a];
+      else if(a === 'className') e.className = p[a];
+      else e.setAttribute(a, p[a]);
+    }
+    (k || []).forEach(function(c){ e.appendChild(c); });
+    return e;
+  }
+  function out(){
+    return '/* Fixora data - اتعمل من admin.html */\nwindow.FIXORA_DATA=' + JSON.stringify(st, null, 2) + ';\n';
+  }
+  function refresh(){ $('out').value = out(); }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} refresh(); }
+  function inp(obj, key, ph, cls){
+    var i = el('input', {type:'text', placeholder:ph || ''});
+    if(cls) i.className = cls;
+    i.value = obj[key] || '';
+    i.oninput = function(){ obj[key] = i.value; save(); };
+    return i;
+  }
+  function phoneInp(obj, key, ph){
+    var i = inp(obj, key, ph, 'ltr');
+    i.setAttribute('inputmode', 'tel');
+    var chk = function(){ var v = F.digits(i.value).replace(/\D/g,''); i.classList.toggle('bad', !!v && !/^01[0125]\d{8}$/.test(v)); };
+    var old = i.oninput;
+    i.oninput = function(){ i.value = F.digits(i.value); old(); chk(); };
+    chk();
+    return i;
+  }
+  function field(label, node){ return el('label', {}, [document.createTextNode(label), node]); }
+  function btn(text, fn, cls){ return el('button', {type:'button', className:'btn ' + (cls||''), text:text, onclick:fn}); }
+
+  function render(){
+    var app = $('app'); app.innerHTML = '';
+
+    /* الإعدادات */
+    app.appendChild(el('h2', {className:'sec-title', text:'الإعدادات'}));
+    app.appendChild(el('div', {className:'card adm'}, [
+      field('رقم استقبال الحجوزات (واتساب)', phoneInp(st, 'bookingPhone', '01xxxxxxxxx')),
+      field('رقم خدمة العملاء', phoneInp(st, 'supportPhone', '01xxxxxxxxx')),
+      field('مواعيد خدمة العملاء (اختياري)', inp(st, 'supportHours', 'مثلا: يوميا من 9 ص لـ 9 م')),
+      field('رابط استلام التسجيلات (اختياري)', inp(st, 'regEndpoint', 'https://formspree.io/f/xxxx', 'ltr'))
+    ]));
+
+    /* الأقسام */
+    app.appendChild(el('h2', {className:'sec-title', text:'الأقسام والفنيين'}));
+    st.S.forEach(function(s, si){
+      var sel = el('select');
+      Object.keys(ICONS).forEach(function(k){
+        var o = el('option', {value:k, text:ICONS[k]}); if(s.i === k) o.selected = true; sel.appendChild(o);
+      });
+      sel.onchange = function(){ s.i = sel.value; save(); };
+
+      var card = el('div', {className:'card adm'});
+      card.appendChild(el('div', {className:'adm-row3'}, [
+        field('اسم القسم', inp(s, 'n', 'مثلا: كهربائي')),
+        field('وصف قصير', inp(s, 'd', 'أعطال وتأسيس')),
+        field('سعر/ملاحظة تظهر على الخدمة (اختياري)', inp(s, 'p', 'الكشف من 100 ج')),
+        field('الأيقونة', sel)
+      ]));
+
+      s.pros.forEach(function(p, pi){
+        card.appendChild(el('div', {className:'adm-row'}, [
+          inp(p, 'n', 'اسم الفني'),
+          phoneInp(p, 't', '01xxxxxxxxx'),
+          inp(p, 'a', 'المنطقة'),
+          inp(p, 'r', 'تقييم', 'ltr'),
+          btn('حذف', function(){ if(confirm('حذف ' + (p.n||'الفني') + '؟')){ s.pros.splice(pi,1); save(); render(); } }, 'alt danger')
+        ]));
+      });
+
+      card.appendChild(el('div', {className:'acts'}, [
+        btn('+ إضافة فني', function(){ s.pros.push({n:'', t:'', a:''}); save(); render(); }),
+        btn('حذف القسم', function(){ if(confirm('حذف قسم ' + (s.n||'') + ' بكل فنييه؟')){ st.S.splice(si,1); save(); render(); } }, 'alt danger')
+      ]));
+      app.appendChild(card);
+    });
+    app.appendChild(el('div', {className:'acts'}, [
+      btn('+ إضافة قسم جديد', function(){
+        st.S.push({id:'t' + Date.now().toString(36), n:'قسم جديد', d:'', i:'tools', pros:[]}); save(); render();
+      })
+    ]));
+
+    /* الأسئلة الشائعة */
+    app.appendChild(el('h2', {className:'sec-title', text:'أسئلة خدمة العملاء'}));
+    st.faq.forEach(function(q, qi){
+      var a = el('textarea', {placeholder:'الإجابة'}); a.value = q.a || ''; a.oninput = function(){ q.a = a.value; save(); };
+      app.appendChild(el('div', {className:'card adm'}, [
+        field('السؤال', inp(q, 'q', 'السؤال')),
+        field('الإجابة', a),
+        btn('حذف السؤال', function(){ st.faq.splice(qi,1); save(); render(); }, 'alt danger')
+      ]));
+    });
+    app.appendChild(el('div', {className:'acts'}, [
+      btn('+ إضافة سؤال', function(){ st.faq.push({q:'', a:''}); save(); render(); })
+    ]));
+    refresh();
+  }
+
+  $('dl').onclick = function(){
+    var b = new Blob([out()], {type:'text/javascript;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'data.js';
+    document.body.appendChild(a); a.click(); a.remove();
+    $('omsg').className = 'msg ok'; $('omsg').textContent = 'اتنزل data.js. ارفعه على GitHub بنفس الاسم.';
+  };
+  $('cp').onclick = function(){
+    var t = $('out'); t.select();
+    try{ navigator.clipboard.writeText(out()).then(function(){ $('omsg').className='msg ok'; $('omsg').textContent='تم النسخ.'; }); }
+    catch(e){ document.execCommand('copy'); }
+  };
+  $('reset').onclick = function(){
+    if(confirm('هتتمسح تعديلاتك اللي ما نزلتهاش. متأكد؟')){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }
+  };
+  render();
+})();
+</script>
+<script type="module" src="admin.js"></script>
+<script type="module" src="admin-chats.js"></script>
+</body>
+</html>

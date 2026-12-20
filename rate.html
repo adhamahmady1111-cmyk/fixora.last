@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>قيّم الفني | Fixora</title>
+<meta name="theme-color" content="#12203F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body data-no-fab>
+<div class="wrap auth">
+  <div class="logo"><i></i>Fixora</div>
+  <h1 id="title">قيّم الفني</h1>
+  <p class="lead" id="lead">رأيك بيساعد عملاء تانيين يختاروا صح.</p>
+
+  <form id="f" novalidate>
+    <div class="starpick" id="stars" role="radiogroup" aria-label="التقييم من 1 لـ 5"></div>
+    <div class="starlbl" id="starlbl" aria-live="polite">اضغط على النجوم</div>
+    <label for="comment">تعليقك (اختياري)
+      <textarea id="comment" rows="4" maxlength="500" placeholder="الفني خلّص المشكلة؟ كان ملتزم بالمعاد؟ السعر مناسب؟"></textarea>
+    </label>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <button type="submit" class="cta" id="go">ابعت التقييم</button>
+  </form>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="i18n.js"></script>
+<script type="module" src="rate.js"></script>
+</body>
+</html>

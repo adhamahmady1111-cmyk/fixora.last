@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خدمة العملاء | Fixora</title>
+<meta name="description" content="كلم خدمة عملاء Fixora بالتليفون أو واتساب، أو ابعت استفسارك أو شكواك.">
+<meta name="theme-color" content="#12203F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="logo" id="logo" href="./"><i></i>Fixora<span class="dotcom">.com</span></a>
+    <a class="call" id="call" href="./#book">احجز دلوقتي</a>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="الأقسام"></nav>
+
+  <div class="trade-head">
+    <span class="ico" id="hico"></span>
+    <div><h1>خدمة العملاء</h1><p id="hours">لو عندك استفسار أو شكوى، كلمنا.</p></div>
+  </div>
+
+  <h2 class="sec-title">كلمنا مباشرة</h2>
+  <div class="contact-grid">
+    <div class="card">
+      <b>اتصال</b>
+      <p class="num ltr" dir="ltr" id="num" style="margin:6px 0 12px"></p>
+      <a class="btn" id="tel" href="#">اتصل بينا</a>
+    </div>
+    <div class="card">
+      <b>واتساب</b>
+      <p style="margin:6px 0 12px;color:var(--muted)">ابعتلنا رسالة وهنرد عليك.</p>
+      <a class="btn alt" id="wa" target="_blank" rel="noopener" href="#">افتح واتساب</a>
+    </div>
+  </div>
+
+  <h2 class="sec-title">ابعتلنا رسالة</h2>
+  <form id="f" novalidate>
+    <label for="msgtxt">اكتب استفسارك أو شكواك
+      <textarea id="msgtxt" placeholder="اكتب رسالتك هنا"></textarea>
+    </label>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <a class="cta" id="send" href="#" target="_blank" rel="noopener">ابعت الرسالة على واتساب</a>
+  </form>
+
+  <div id="faqBox">
+    <h2 class="sec-title">أسئلة متكررة</h2>
+    <div id="faq"></div>
+  </div>
+
+  <div class="foot">
+    <span>Fixora · خدمات صيانة وتشطيب · <span class="ltr" dir="ltr">Fixora.com</span></span>
+    <span id="who"></span>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var F = FIXORA, D = F.D, $ = function(id){return document.getElementById(id);};
+  $('logo').href = F.home; $('call').href = F.home + '#book';
+  $('nav').innerHTML = F.nav('support');
+  $('hico').innerHTML = F.svg('headset');
+
+  var ph = D.supportPhone || D.bookingPhone || '';
+  $('num').textContent = ph;
+  $('tel').href = 'tel:' + ph;
+  var u = F.user() || {};
+  var hello = 'أهلا Fixora، أنا ' + (u.name || '') + (u.phone ? ' (' + u.phone + ')' : '') + '، عندي استفسار.';
+  $('wa').href = 'https://wa.me/' + F.wa(ph) + '?text=' + encodeURIComponent(hello);
+  if(D.supportHours){ $('hours').textContent = 'مواعيد الرد: ' + D.supportHours; }
+
+  function link(){
+    var t = 'رسالة لخدمة عملاء Fixora\nالاسم: ' + (u.name || '') + '\nالموبايل: ' + (u.phone || '') + '\nالرسالة: ' + $('msgtxt').value.trim();
+    $('send').href = 'https://wa.me/' + F.wa(ph) + '?text=' + encodeURIComponent(t);
+  }
+  $('msgtxt').addEventListener('input', link);
+  $('send').addEventListener('click', function(e){
+    if(!$('msgtxt').value.trim()){
+      e.preventDefault(); $('msg').className = 'msg err'; $('msg').textContent = 'اكتب رسالتك الأول.';
+    }else{ link(); $('msg').className = 'msg ok'; $('msg').textContent = 'اضغط إرسال جوه واتساب عشان الرسالة توصل.'; }
+  });
+  $('f').addEventListener('submit', function(e){ e.preventDefault(); });
+  link();
+
+  var faq = D.faq || [];
+  if(!faq.length){ $('faqBox').hidden = true; }
+  faq.forEach(function(x){
+    var d = document.createElement('details'); d.className = 'faq';
+    var s = document.createElement('summary'); s.textContent = x.q;
+    var p = document.createElement('p'); p.textContent = x.a;
+    d.appendChild(s); d.appendChild(p); $('faq').appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
